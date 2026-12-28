@@ -1,7 +1,7 @@
 # Task: Producer publish handoff — point at the stac release after a run (#32)
 
 Publishing used to end in a manual server-side incantation borrowed from the infrastructure repo
-(`scp` + `ssh root@geopro ... stac_register-pypgstac.sh`) — tribal knowledge outside both repos.
+(`scp` + `ssh <user>@<host> ... stac_register-pypgstac.sh`) — tribal knowledge outside both repos.
 stac_floodplains_bc#14 replaced that with a repo-owned release. This is the **producer side**: after
 floodplains generates products, the operator should know exactly what to run next.
 

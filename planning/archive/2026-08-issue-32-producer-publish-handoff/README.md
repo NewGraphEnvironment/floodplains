@@ -2,7 +2,7 @@
 
 After a run produces publishable outputs, `run_area.R` / `run_region.R` now print the
 `stac_floodplains_bc` release sequence, so the final publish step is discoverable instead of tribal
-knowledge borrowed from the infrastructure repo (the old `scp` + `ssh root@geopro ...
+knowledge borrowed from the infrastructure repo (the old `scp` + `ssh <user>@<host> ...
 stac_register-pypgstac.sh` incantation, replaced repo-side by stac_floodplains_bc#14).
 
 The decisive scoping finding: floodplains#32 and stac#14 carry near-identical bodies (copy-paste), so
