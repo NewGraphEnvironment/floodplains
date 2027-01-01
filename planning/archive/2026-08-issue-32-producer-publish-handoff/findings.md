@@ -16,7 +16,7 @@ work is the title only.
   Naming only the release in the advisory would silently publish a **stale build** — so both are
   named, in order.
 - `catalogue_release.sh` is idempotent (sync skips unchanged, register upserts); flags
-  `--allow-retract` / `--skip-sync`; `GEOSERV_HOST` overrides `root@geopro`.
+  `--allow-retract` / `--skip-sync`; `GEOSERV_HOST` overrides `<user>@<host>`.
 - `run_region.R` calls `run_area.R` via `system2`, so a child hint would repeat per-WSG — the child
   inherits `FP_NO_PUBLISH_HINT=1` and the batch prints once.
 - **Dependency:** stac#14 is complete but on branch `14-adopt-the-converged-stac-catalog-system`,
