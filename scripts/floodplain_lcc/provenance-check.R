@@ -86,7 +86,7 @@ KEYS_HABITAT_OUTPUTS <- c("layer", "rows", "table_content_sha256")
 
 # The closed vocabulary fp_pkg_stamp() may report (#65). It used to interpolate the checkout PATH
 # and the checkout VERSION into this string, inside hashed `inputs` -- measured live in
-# data/neexdzii, and measured DIFFERING between m1 and m4 under #63 while every substantive field
+# data/neexdzii, and measured DIFFERING between two machines under #63 while every substantive field
 # matched. A free-text field in the byte-stable half makes the cross-machine criterion unreadable.
 SHA_SOURCES <- c("env", "RemoteSha", "git", "unresolved", "unresolved_version_mismatch")
 
@@ -736,7 +736,7 @@ cat("\n2. Split — `inputs` carries no run-event field\n")
   b3 <- g; b3$floodplain$co_ff04$run <- NULL
   check(any(grepl("no `run` block", viol_split(b3))),
         "must-fail: a section that LOST its whole run block IS reported")
-  b4 <- g; b4$network$co3$run <- list(host = "m1")
+  b4 <- g; b4$network$co3$run <- list(host = "host1")
   check(any(grepl("no datetime_utc", viol_split(b4))),
         "must-fail: a run block without datetime_utc IS reported")
   b5 <- g; b5$landcover$co_ff04$inputs_hash <- NULL
@@ -1601,7 +1601,7 @@ if (!(requireNamespace("terra", quietly = TRUE) && requireNamespace("sf", quietl
   z <- file.path(d, "bare.tif")
   check(tryCatch({ fp_rast_write(bare, z, overwrite = TRUE, datatype = "INT1U"); TRUE },
                  error = function(e) FALSE),
-        "fp_rast_write() round-trips a tag-free raster (the m1 step-3 path)")
+        "fp_rast_write() round-trips a tag-free raster (the step-3 path where terra adds no tags)")
 
   # NEGATIVE CONTROL. A guard that refuses correct files is the other failure direction, and this
   # one has two live ways in: IMAGE_STRUCTURE (GDAL describing its own encoding) and the band-level

@@ -578,7 +578,7 @@ fp_prov_hash <- function(x) {
 #
 # Why it is not a file hash any more (#64). It used to be `digest(file = path)`, on the recorded
 # claim that terra's GeoTIFF writes are byte-deterministic. That holds WITHIN ONE TOOLCHAIN and
-# fails across two. Measured across m1 and m4 running the identical commit against the same
+# fails across two. Measured across two machines running the identical commit against the same
 # database: 28,291,615 cells per year, ZERO differing, and three different digests -- the files
 # differing by exactly 10,028 bytes, all of it TIFF tag 42112 (`GDAL_METADATA`), which the older
 # terra fills with the gdalcubes NetCDF attributes and the newer one drops.
@@ -944,7 +944,7 @@ fp_pkg_stamp <- function(pkg) {
       # the checkout PATH and the checkout's VERSION into the string -- both machine-local, both
       # inside the half that is hashed. Measured live: every floodplain and landcover entry in
       # data/neexdzii carried "unresolved (checkout at /Users/<user>/Projects/repo/flooded is
-      # 0.6.0, installed is 0.5.0)", and #63 measured m1 and m4 disagreeing on that string alone
+      # 0.6.0, installed is 0.5.0)", and #63 measured two machines disagreeing on that string alone
       # while every substantive field matched. It makes the cross-machine criterion UNREADABLE: a
       # genuine content difference and a sibling checkout being one release ahead produce the same
       # observation. The diagnostic is still worth having -- it goes to the console, where naming a

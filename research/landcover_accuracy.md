@@ -445,11 +445,11 @@ subsection to fit agreement already measured.
   `plotRGB(smooth = TRUE)`). The sheets use a fixed square-root stretch and unsmoothed pixels.
 - **The NECR run:** `scripts/landcover_accuracy/logs/20261024_model_labels_necr.md`, on the `all_ff04` draw (hash `084dafcd3563…`). The first draw's run, discarded unread, is `logs/20261023_model_labels_necr.md`.
 
-- **Project.** `review_build-qgis.R` builds an rfp restoration-template project, which needs QGIS
+- **Project.** `review_build-qgis.R` builds a restoration-template project, which needs QGIS
   4.x, under `data/<area>/accuracy/review/` (gitignored). It holds the label layer with a
   constrained form (`reference/necr/labels_form.qml`), the published change patches, FWA
   wetlands and lakes, and the undated Esri/Google/Bing basemaps. Review layers are display copies
-  in BC Albers, because rfp's templates carry no UTM layer. Identity is never taken from geometry.
+  in BC Albers, because the project templates carry no UTM layer. Identity is never taken from geometry.
 - **Labels.** Labels are stored in IO's own class codes (`ref_from`, `ref_to`). "Cannot label" is a
   status, not a class. The committed record is `reference/<area>/labels.csv`, exported by
   `point_id` **and checked against the design** (stratum, cell, map class). A redraw keeps point
@@ -549,7 +549,7 @@ sample point is listed, so a stale index can be detected and not just a disagree
 Esri's World Imagery is sub-metre over most of NECR, and its archive, Wayback, publishes the mosaic
 as it stood on each of 197 release dates (2014-02-20 to 2026-09-24).
 
-- **A release date is not a capture date** (rtj `research/esri_wayback.md`). A release mosaics
+- **A release date is not a capture date**. A release mosaics
   captures of many years, so no single release is "the 2017 layer". At a NECR point of the first
   draw (`17_00009`, 2026-10-08), the 2017-11-16 release served a 2013-05-06 capture, and the
   2017-06-11 capture first appeared in the 2020-04-29 release.

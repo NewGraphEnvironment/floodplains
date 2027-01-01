@@ -3,7 +3,7 @@
 # Esri's World Imagery is sub-metre where the review's other sharp sources are not dated or not near
 # the endpoints (imagery_index-dated.R: a 2012 air photo thumbnail and a 2021 orthophoto). Its archive,
 # Wayback, publishes the mosaic as it stood on each release date, but a release date is NOT a capture
-# date: a release mosaics captures of many years (rtj research/esri_wayback.md; NECR point 1 is a 2013
+# date: a release mosaics captures of many years (NECR point 1 is a 2013
 # capture in the 2017-11-16 release and a 2017-06-11 one in the 2020-04-29 release). So this reads
 # each release's capture metadata and picks, per point and endpoint, the CAPTURE nearest the endpoint
 # (fp_acc_wayback_pick in fp_accuracy.R holds the rule).

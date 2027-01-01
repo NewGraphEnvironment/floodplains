@@ -329,7 +329,7 @@ fp_acc_imagery_themes <- function(imagery, n_points) {
 
 # --- Esri Wayback captures (#115) ---------------------------------------------------------------
 # A Wayback release mosaics captures of many years, so the release date says nothing about when a
-# point was imaged (rtj research/esri_wayback.md). wayback_index-capture.R reads each release's capture
+# point was imaged. wayback_index-capture.R reads each release's capture
 # polygons and hands every (point, release) capture here; this picks, per point and endpoint, the
 # capture nearest the endpoint. Ranked by whole years from the endpoint first, because the
 # pre-registered labelling key sets confidence by whole years (+/-2 since #145); then by days from 1 July of the endpoint
@@ -389,7 +389,7 @@ fp_acc_capture_columns <- function(built, review_ids, endpoints) {
 # A GDAL WMS (TMS) description of one Wayback release at one zoom. GDAL follows the 301 a deduplicated
 # tile answers with (QGIS does not: qgis/QGIS#54161), a 404 tile reads as zeros rather than aborting,
 # and tiles land in `cache` so a re-run fetches nothing it already has. Written OUTSIDE the review
-# project: rtj's compose refuses any non-image file under dated/.
+# project: the compose step, managed outside this repo, refuses any non-image file under dated/.
 fp_acc_wayback_wms_xml <- function(release_id, zoom, cache) {
   sprintf(paste0(
     '<GDAL_WMS>\n',
@@ -761,7 +761,7 @@ fp_acc_seed <- function(design_seed, purpose, n0 = 0L) {
                              purpose, as.integer(n0)))
 }
 # Draw under the design's own RNG kind, leaving the session's RNG state and kind exactly as found.
-# Base R only (no withr: it is not a declared dependency, and m4 or a fresh machine may not have it).
+# Base R only (no withr: it is not a declared dependency, and a fresh machine may not have it).
 fp_acc_with_seed <- function(seed, rng_kind, expr) {
   g <- globalenv()
   old_kind <- RNGkind()
@@ -962,7 +962,7 @@ fp_acc_agreement_by_stratum <- function(a, b, smp) {
 }
 
 # Hard-link every file under `from` into `to` (same filesystem: no extra disk, and the links are real
-# files INSIDE `to`, which rfp requires of a project's rasters -- a symlink resolves outside it). A file
+# files INSIDE `to`, which the project builder requires of a project's rasters -- a symlink resolves outside it). A file
 # already linked is left alone; a rewritten source (new inode) is relinked.
 # `prune`: a regex on the relative path; a file in `to` matching it that `from` no longer holds is
 # removed, so a layer a builder retired in A does not live on in B (only what the regex names: B's own

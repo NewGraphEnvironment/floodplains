@@ -2,7 +2,7 @@
 <!-- True-colour rendering for the dated high-resolution reference layers (#103): orthophotos and
      georeferenced digital air photos, both 8-bit RGB. Fixed 0-255 on every band, so the image shows as
      its producer encoded it and two epochs compare honestly; a per-layer min/max stretch would equalise
-     the very difference the reviewer is looking for. Added with stretch = "none" so rfp leaves it.
+     the very difference the reviewer is looking for. Added with stretch = "none" so the project builder leaves it.
      THIS copy reads band 4 as alpha: fly_georef writes RGBA, masking the frame border, which would
      otherwise draw as an opaque black edge over the neighbouring frame. dated_rgb.qml (no alpha) is
      for the 3-band orthophotos. -->

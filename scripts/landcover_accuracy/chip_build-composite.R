@@ -10,7 +10,7 @@
 # writes once the windows are MEASURED (`window_count-clear.R <area> derive`), so this script refuses
 # to run without the file rather than guess; `WINDOWS=<csv>` points it at another file (a timing run).
 #
-# Output, all inside the review project so rfp can reference it (rfp stops on a raster outside the
+# Output, all inside the review project so the project builder can reference it (the project builder stops on a raster outside the
 # project directory):
 #   <project>/chips/cache/      drift's COG cache (cache_dir)
 #   <acc>/chips_manifest.csv    point_id x window x year -> file (OUTSIDE the project: point_id
@@ -40,13 +40,13 @@ wins <- fp_acc_windows_read(win_file, cfg$primary_scenario)
 
 pts <- sf::st_read(file.path(cfg$dir_ref, "sample.gpkg"), layer = "sample", quiet = TRUE)
 if (!is.na(nmax)) pts <- do.call(rbind, lapply(split(pts, pts$stratum), utils::head, nmax))
-# Chips are built in BC Albers: they are display layers in the rfp project, whose templates carry
-# EPSG:3005 (rfp refuses a raster in a CRS no project layer uses).
+# Chips are built in BC Albers: they are display layers in the QGIS project, whose templates carry
+# EPSG:3005 (the project builder refuses a raster in a CRS no project layer uses).
 crs_grid <- 3005L
 
 dir_proj  <- fp_acc_review_dir(cfg)
 if (!file.exists(file.path(dir_proj, paste0(basename(dir_proj), ".qgs"))))
-  stop("no review project at ", dir_proj, " -- run review_build-qgis.R first (rfp refuses to create ",
+  stop("no review project at ", dir_proj, " -- run review_build-qgis.R first (the project builder refuses to create ",
        "a project in a directory that already exists)", call. = FALSE)
 dir_chips <- file.path(dir_proj, "chips")
 dir_cache <- file.path(dir_chips, "cache")
