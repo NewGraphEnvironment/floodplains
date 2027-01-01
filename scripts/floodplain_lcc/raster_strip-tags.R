@@ -2,7 +2,7 @@
 #
 # The writer is fixed (scripts/fp_raster.R, wired into 02 and 03), and a fix to code that writes
 # data is not done until the written data is reconciled. Fourteen files are affected: seven
-# classified_<yr>.tif in necr and seven in kotl, produced on m4 under terra 1.9.11, which carries a
+# classified_<yr>.tif in necr and seven in kotl, produced under terra 1.9.11, which carries a
 # gdalcubes NetCDF cube's CF attributes into TIFF tag 42112. Thirty tags, two of which CONTRADICT
 # the raster (data#type = float64, data#_FillValue = nan on a Byte file whose nodata is 255) and one
 # of which carries the producing session's /tmp path. stac_floodplains_bc COGs these with a

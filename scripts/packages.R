@@ -32,7 +32,7 @@ pkgs_gh <- c(
 )
 
 # scripts/landcover_accuracy/ (#93) -- installed, NOT attached: the pipeline never needs them, and
-# attaching rfp on every run would put its exports on the search path for nothing.
+# attaching the project builder on every run would put its exports on the search path for nothing.
 pkgs_accuracy <- c(
   "tidyhydat", "tidyr", "rstac",   # drought ranking (HYDAT), window item cross-check
   "newgraphenvironment/rfp"        # QGIS review project

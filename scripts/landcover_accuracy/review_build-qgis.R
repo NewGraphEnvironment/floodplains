@@ -1,6 +1,6 @@
 # review_build-qgis.R — the QGIS project a reviewer labels the accuracy sample in (#93).
 #
-# Phase 6 of #93. Built with rfp (method in packages), as a restoration-template project holding:
+# Phase 6 of #93. Built with the project builder in scripts/packages.R, as a restoration-template project holding:
 #   Reference labels      the sample points + empty label fields, with the constrained form in
 #                         reference/<area>/labels_form.qml (IO class codes only; "cannot label" is
 #                         a status, never a class)
@@ -26,11 +26,11 @@
 # boundary, lakes, Esri), one theme per reference imagery year, and "9 After labelling" (adds IO's change
 # patches and FWA wetlands, which no labelling theme shows). An imagery theme is the base vectors plus that one image, with
 # nothing else drawn under it. A theme hides a layer by
-# ABSENCE (rfp's declared membership), so switching theme is how a reviewer flips between epochs.
+# ABSENCE (the project builder's declared membership), so switching theme is how a reviewer flips between epochs.
 #
 # SECOND LABELLER (#111): REVIEWER=b builds a separate project, <area>_lulc_review_b, holding only the
 # fixed subset (review_key.csv `second`) and none of labeller A's labels, so B labels blind to A as well
-# as to the map. Its imagery is hard-linked from A's project (no extra disk; rfp needs the files inside).
+# as to the map. Its imagery is hard-linked from A's project (no extra disk; the project builder needs the files inside).
 #
 # usage: Rscript scripts/landcover_accuracy/review_build-qgis.R [area]
 #        REVIEWER=b Rscript scripts/landcover_accuracy/review_build-qgis.R [area]
@@ -39,8 +39,8 @@ suppressMessages({library(sf)})
 sf::sf_use_s2(FALSE)
 source(here::here("scripts", "landcover_accuracy", "fp_accuracy.R"))
 
-# The review layers are DISPLAY copies in BC Albers: rfp's templates carry EPSG:3005 and 3857 only, and
-# rfp refuses a layer whose CRS no project layer uses (it cannot copy the <srs> block). The design
+# The review layers are DISPLAY copies in BC Albers: the project builder's templates carry EPSG:3005 and 3857 only, and
+# the project builder refuses a layer whose CRS no project layer uses (it cannot copy the <srs> block). The design
 # stays on the transition grid in sample.gpkg; identity is checked on stratum/cell/map_class, never
 # on geometry, so reprojecting the working copy loses nothing.
 REVIEW_EPSG <- 3005L
@@ -331,7 +331,7 @@ if (!LYR_CELLS %in% have_lyrs)
                           qml = here::here("scripts", "landcover_accuracy", "cells_outline.qml"),
                           geometry = "Polygon", group = "Project Specific", position = "top")
 # A layer is added once, so a later qml edit would never reach it: restyle from the committed qml on
-# every run (rfp checks the qml's fields against the gpkg).
+# every run (the project builder checks the qml's fields against the gpkg).
 rfp::rfp_qgs_style_set(qgs, LYR_POINTS, qml_form, backup = FALSE)
 rfp::rfp_qgs_style_set(qgs, LYR_CELLS, here::here("scripts", "landcover_accuracy", "cells_outline.qml"),
                        backup = FALSE)
@@ -343,7 +343,7 @@ tree_checked <- function(name) {
   length(n) > 0 && any(xml2::xml_attr(n, "checked") == "Qt::Checked")
 }
 if ("Change patches" %in% have_lyrs && tree_checked("Change patches")) rfp::rfp_qgs_layer_rm(qgs, "Change patches")
-# The template's FWA Wetland layer is checked too, and rfp has no visibility setter: uncheck its tree node
+# The template's FWA Wetland layer is checked too, and the project builder has no visibility setter: uncheck its tree node
 # directly. Only the `checked` attribute of that one node changes.
 if (tree_checked("Wetland")) {
   qx <- xml2::read_xml(qgs)
@@ -392,7 +392,7 @@ for (nm in orphan) {
 for (v in dated) {
   nm <- dated_name(v)
   if (nm %in% tree_names()) next
-  # air photos are RGBA (fly_georef masks the frame border); orthophotos are RGB. rfp opens the raster,
+  # air photos are RGBA (fly_georef masks the frame border); orthophotos are RGB. The project builder opens the raster,
   # and the orthophoto VRT's sources are the private catalogue's remote tiles: URLs quieted.
   fp_acc_quiet_urls(
     rfp::rfp_qgs_raster_add(qgs, raster = file.path("dated", v), name = nm,

@@ -1,7 +1,7 @@
 # wayback_build-chips.R — per review point, a local chip of the Esri Wayback capture nearest each endpoint (#115).
 #
 # Reads reference/<area>/wayback.csv (wayback_index-capture.R) and builds, inside the review project
-# (rfp refuses a raster outside it):
+# (the project builder refuses a raster outside it):
 #
 #   <project>/dated/wayback_<year>/<review_id>.tif   one chip per point that has a capture: the chosen
 #                                                     release at the capture's zoom, +/-150 m around the
@@ -15,7 +15,7 @@
 # Three rules that are easy to break:
 #   - NAMED BY review_id, NEVER point_id (fp_acc_chip_name). point_id encodes the stratum (#111). The
 #     manifest that maps one to the other, built.csv, lives in data/<area>/accuracy/wayback/, outside the
-#     project, as do the WMS descriptions and the tile cache: rtj's compose refuses any non-image file
+#     project, as do the WMS descriptions and the tile cache: the compose step, managed outside this repo, refuses any non-image file
 #     under dated/, and GDAL_PAM_ENABLED=NO keeps .aux.xml sidecars from being written beside the chips.
 #   - EACH PIXEL BELONGS TO ITS NEAREST POINT. 176 of NECR's 480 points have a neighbour within 300 m,
 #     so +/-150 m chips overlap, and neighbours are usually different captures. A chip is clipped to its
@@ -203,7 +203,7 @@ if (!is.null(fails)) {
 wb_files <- grep("^wayback_", list.files(dir_dated, recursive = TRUE), value = TRUE)
 odd <- wb_files[!grepl("[.](tif|vrt)$", wb_files)]
 if (length(odd)) stop("non-image file(s) under dated/: ", paste(utils::head(odd, 3), collapse = ", "),
-                      " (rtj's compose refuses them)", call. = FALSE)
+                      " (the compose step refuses them)", call. = FALSE)
 if (any(fp_acc_point_id_like(wb_files))) stop("a wayback file name carries a point_id", call. = FALSE)
 src <- unlist(lapply(file.path(dir_dated, sprintf("wayback_%d.vrt", ends)), function(v)
   if (file.exists(v)) xml2::xml_text(xml2::xml_find_all(xml2::read_xml(v), "//SourceFilename"))))

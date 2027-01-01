@@ -76,7 +76,7 @@ scenario. Otherwise the blue line, with habitat joined by range (#104's design).
 ## Results (MORR, `co_ff04`, measured 2026-10-09)
 
 Evidence: `scripts/floodplain_lcc/logs/20261009_floodplain_probe-whole-fwa_morr.{md,csv}`. Toolchain:
-flooded 0.6.0, terra 1.9.50 (GDAL 3.13.0), one machine (m1), 12 terra threads. Common DEM is
+flooded 0.6.0, terra 1.9.50 (GDAL 3.13.0), one machine, 12 terra threads. Common DEM is
 18.1 M cells of MRDEM-30 at ~30.43 m, fetched in 0.9 min.
 
 ### Cost

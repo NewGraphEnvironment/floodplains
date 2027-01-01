@@ -5,7 +5,7 @@
 # 1.9.11 the cube's CF/NetCDF attributes ride along and terra writes them into TIFF tag 42112
 # (GDAL_METADATA); on 1.9.34 they are never picked up off the .nc in the first place. Measured under
 # #79, where the two-machine split had already left terra as the only unlevelled package: necr and
-# kotl (m4, 1.9.11) carried 30 stray tags on all seven years, bulk and lnth (m1, 1.9.34) carried
+# kotl (1.9.11) carried 30 stray tags on all seven years, bulk and lnth (1.9.34) carried
 # none, and transition.tif was clean everywhere because dft_rast_transition() builds a NEW raster.
 #
 # TWO of the thirty CONTRADICT the file they are attached to -- data#type = float64 and
@@ -13,7 +13,7 @@
 # the producing session's /tmp/Rtmp... path. stac_floodplains_bc COGs these with a CreateCopy, which
 # carries source metadata through, so they reach the published assets.
 #
-# WHY THIS IS A PIN AND NOT A MACHINE UPGRADE: levelling m4's terra removes the symptom and leaves
+# WHY THIS IS A PIN AND NOT A MACHINE UPGRADE: levelling the older terra removes the symptom and leaves
 # nothing behind. #65 already answered this class one field over -- 02 pins datatype = "FLT4S" so a
 # terra version choosing a different on-disk type cannot move the container, and that pin was kept
 # even though it measured byte-identical. This is the same argument for the raster's METADATA.

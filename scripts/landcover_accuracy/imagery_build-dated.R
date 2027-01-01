@@ -1,7 +1,7 @@
 # imagery_build-dated.R — the dated high-resolution review layers, one per themed epoch (#103).
 #
 # Reads reference/<area>/imagery.csv (imagery_index-dated.R) and builds a layer for every source-year
-# that fp_acc_imagery_themes() says earns a theme, into the review project (rfp refuses a raster
+# that fp_acc_imagery_themes() says earns a theme, into the review project (the project builder refuses a raster
 # outside it):
 #
 #   <project>/dated/orthophoto_<year>.vrt   a VRT over the orthophoto COGs touching the sample points,
@@ -86,7 +86,7 @@ if (any(themes$source == "orthophoto")) {
     if (length(unique(f$epsg)) != 1)
       stop("orthophoto ", y, " tiles span EPSG ", paste(unique(f$epsg), collapse = ", "),
            "; one VRT per zone is not built yet", call. = FALSE)
-    # The tiles are in their UTM zone and rfp refuses a raster in a CRS no project layer uses, so the
+    # The tiles are in their UTM zone and the project builder refuses a raster in a CRS no project layer uses, so the
     # mosaic (native CRS) is wrapped in a WARPED VRT to BC Albers: still remote, still nothing copied,
     # reprojected on read at the tiles' own 0.15 m.
     src <- file.path(dir_dated, sprintf("orthophoto_%d_native.vrt", y))

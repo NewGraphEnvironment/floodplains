@@ -3,7 +3,7 @@
      as surface reflectance, FLT4S). ONE fixed stretch, 0-0.25 reflectance on every band and every
      chip, so a brightness difference between two years is a real one; a per-layer min/max stretch
      would equalise exactly the difference the reviewer is looking for. Added with stretch = "none"
-     so rfp leaves this range alone. -->
+     so the project builder leaves this range alone. -->
 <qgis version="3.34.0" styleCategories="Symbology">
  <pipe>
   <rasterrenderer type="multibandcolor" opacity="1" alphaBand="-1" redBand="1" greenBand="2" blueBand="3">

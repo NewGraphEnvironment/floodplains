@@ -253,7 +253,7 @@ driver + provenance layer. Do NOT re-implement package logic here — extend the
 - **IO LULC accuracy (#93): `scripts/landcover_accuracy/` + `reference/<area>/`.** Measures the
   error of the land cover under every number here with a stratified reference sample (Olofsson
   2014). drift owns the sampler and estimators (`dft_accuracy_*`, drift ≥ 0.19.0); this module
-  builds the strata, the review project (rfp) and the verdict. `research/landcover_accuracy.md` is
+  builds the strata, the QGIS review project and the verdict. `research/landcover_accuracy.md` is
   the topic file. It holds the **pre-registered** classify-ourselves criteria and their operational
   definitions, and both were committed before any result; do not edit them to fit a result.
   `reference/<area>/` holds **committed inputs**:
@@ -560,8 +560,8 @@ driver + provenance layer. Do NOT re-implement package logic here — extend the
   than the cache freezing the rollout out. Areas and species must run **sequentially**: the writer
   is a read-modify-write over one file and detects a concurrent change by mtime rather than losing
   it silently.
-  **VERIFIED LIVE 2026-09-02 (#63)** — neexdzii A/B on m1 plus the same pipeline on m4 reading m1's
-  database. `inputs_hash` identical per entry across two passes, `run.datetime_utc` moving, parity
+  **VERIFIED LIVE 2026-09-02 (#63)** — neexdzii A/B on one machine plus the same pipeline on a second reading the
+  first's database. `inputs_hash` identical per entry across two passes, `run.datetime_utc` moving, parity
   unmoved at 673.5 km / 142.8 km² / 770.0 ha, and `provenance_ab-compare.R` in-repo so it is
   re-derivable. Evidence: `scripts/floodplain_lcc/logs/20260902_provenance_live-verify_neexdzii.md`.
   Four things the offline half could not have reached:
@@ -623,7 +623,7 @@ driver + provenance layer. Do NOT re-implement package logic here — extend the
   own `LNK_BUILD_CONFIG` literal.
   **`sha_source` was free text carrying a `$HOME` path into the hashed half.** Every floodplain
   and landcover entry read `"unresolved (checkout at /Users/…/flooded is 0.6.0, installed is
-  0.5.0)"` — machine-local, and #63 measured m1 and m4 disagreeing on that string alone while
+  0.5.0)"` — machine-local, and #63 measured two machines disagreeing on that string alone while
   every substantive field matched. It makes the cross-machine criterion **unreadable**: a real
   content difference and a sibling checkout being one release ahead are the same observation. Now
   a closed vocabulary, with the detail sent to the console where naming a path is free.
@@ -666,16 +666,16 @@ driver + provenance layer. Do NOT re-implement package logic here — extend the
   writes `classified_<yyyy>.tif` from a SpatRaster drift hands back backed by a gdalcubes NetCDF
   cube (`terra::mask(terra::rast(<year>_<key>.nc), aoi)`). terra **1.9.11** carries that cube's CF
   attributes into TIFF tag 42112 and **1.9.34** does not — measured, 30 tags on all seven years of
-  `necr` and `kotl` (m4) and none on `bulk` and `lnth` (m1). Two of the thirty **contradict the file
+  `necr` and `kotl` (built under 1.9.11) and none on `bulk` and `lnth` (1.9.34). Two of the thirty **contradict the file
   they sit on** (`data#type = float64`, `data#_FillValue = nan` on a Byte raster whose nodata is
   255) and `NC_GLOBAL#process_graph` leaks the producing session's `/tmp/Rtmp…` path;
   `stac_floodplains_bc` COGs these with a `CreateCopy`, so they reach the published assets.
-  **The #79 split-run had already paid for the isolation** — m4 was levelled to m1 on `drift`, `sf`
+  **The #79 split-run had already paid for the isolation** — the two machines were levelled on `drift`, `sf`
   and `gdalcubes`, leaving terra as the only variable — so the discriminator was read out of each
   area's own `provenance.json` rather than measured again. That field exists for this (#64).
   **The divergence is on the READ side.** `terra::rast(<.nc>)` yields zero metags on 1.9.34, while
   `writeRaster` propagates faithfully on both — a dirty raster read and written straight through
-  keeps all 30. So on m1 the strip is a **no-op** and no live run here can demonstrate the fix; what
+  keeps all 30. So under 1.9.34 the strip is a **no-op** and no live run here can demonstrate the fix; what
   carries the assurance is `fp_rast_write()` re-reading the file it just wrote and refusing to
   continue, which does not require trusting the strip. Its message names the **toolchain**, never
   `raster_strip-tags.R`: that script repairs a completed run, and a run aborted on its first year

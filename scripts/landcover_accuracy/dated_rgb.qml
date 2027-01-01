@@ -2,7 +2,7 @@
 <!-- True-colour rendering for the dated high-resolution reference layers (#103): orthophotos and
      georeferenced digital air photos, both 8-bit RGB. Fixed 0-255 on every band, so the image shows as
      its producer encoded it and two epochs compare honestly; a per-layer min/max stretch would equalise
-     the very difference the reviewer is looking for. Added with stretch = "none" so rfp leaves it. -->
+     the very difference the reviewer is looking for. Added with stretch = "none" so the project builder leaves it. -->
 <qgis version="3.34.0" styleCategories="Symbology">
  <pipe>
   <rasterrenderer type="multibandcolor" opacity="1" alphaBand="-1" redBand="1" greenBand="2" blueBand="3">
